@@ -1,0 +1,83 @@
+import { readFileSync } from 'node:fs'
+import { join } from 'node:path'
+import { describe, expect, it } from 'vitest'
+
+const root = join(import.meta.dirname, '..', '..', '..')
+const registry = JSON.parse(readFileSync(join(root, 'docs/world-source-registry.json'), 'utf8')) as {
+  counts: Record<string, number>
+  sources: Array<{
+    id: string
+    registration_ready: boolean
+    licence_gate_decision: string
+    person_scope: string
+  }>
+}
+const catalog = JSON.parse(readFileSync(
+  join(root, 'packages/mith/test/fixtures/world-licence-catalog-45f0a80.json'),
+  'utf8',
+)) as {
+  reviewedSources: Array<{
+    id: string
+    catalog: string
+    decision: string
+    personScope: string
+  }>
+  localOnlySources: Array<{ id: string; reason: string }>
+}
+
+const authoritative = new Map(
+  catalog.reviewedSources
+    .filter((source) => source.catalog === 'world')
+    .map((source) => [source.id, source]),
+)
+const localOnly = new Set(catalog.localOnlySources.map((source) => source.id))
+const expectedIds = [...authoritative.keys(), ...localOnly]
+
+const expectRegistrySynced = (registryRows: typeof registry.sources) => {
+  expect(registryRows.map((source) => source.id).sort()).toEqual(expectedIds.sort())
+  for (const source of registryRows) {
+    const expected = authoritative.get(source.id)
+    if (expected) {
+      expect(source.licence_gate_decision, source.id).toBe(expected.decision)
+      expect(source.registration_ready, source.id).toBe(expected.decision === 'redistribution-allowed')
+      expect(source.person_scope, source.id).toBe(expected.personScope)
+    } else {
+      expect(localOnly.has(source.id), source.id).toBe(true)
+      expect(source.licence_gate_decision, source.id).toBe('not-in-world-catalog')
+      expect(source.registration_ready, source.id).toBe(false)
+      expect(source.person_scope, source.id).toBe('none')
+    }
+  }
+}
+
+describe('World source evidence registry', () => {
+  it('matches authoritative ids, licence decisions and person scope', () => {
+    expectRegistrySynced(registry.sources)
+  })
+
+  it('counts rows from the registry itself', () => {
+    const registrationReady = registry.sources.filter((source) => source.registration_ready).length
+    expect(registry.counts.verified).toBe(registry.sources.length)
+    expect(registry.counts.registration_ready).toBe(registrationReady)
+    expect(registry.counts.candidate).toBe(registry.sources.length - registrationReady)
+  })
+
+  it('rejects legacy id, overclaim, missing-source and person-scope drift', () => {
+    const drift = structuredClone(registry.sources)
+    const first = drift[0]
+    if (!first) throw new Error('Registry fixture must contain sources')
+    first.id = 'gleif-lei'
+    expect(() => expectRegistrySynced(drift)).toThrow()
+
+    const overclaim = structuredClone(registry.sources)
+    overclaim.find((source) => source.id === 'sec-edgar')!.registration_ready = true
+    expect(() => expectRegistrySynced(overclaim)).toThrow()
+
+    const missing = structuredClone(registry.sources).filter((source) => source.id !== 'fr-sirene')
+    expect(() => expectRegistrySynced(missing)).toThrow()
+
+    const personDrift = structuredClone(registry.sources)
+    personDrift.find((source) => source.id === 'eu-whoiswho')!.person_scope = 'public-role'
+    expect(() => expectRegistrySynced(personDrift)).toThrow()
+  })
+})
