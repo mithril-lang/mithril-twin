@@ -11,6 +11,7 @@ const registry = JSON.parse(readFileSync(join(root, 'docs/world-source-registry.
     registration_ready: boolean
     licence_gate_decision: string
     person_scope: string
+    caveats: string
   }>
 }
 const catalog = JSON.parse(readFileSync(
@@ -62,6 +63,9 @@ describe('World source evidence registry', () => {
     expect(registry.counts.verified).toBe(registry.sources.length)
     expect(registry.counts.registration_ready).toBe(registrationReady)
     expect(registry.counts.candidate).toBe(registry.sources.length - registrationReady)
+    expect(registry.counts.authoritative_world_catalog_rows).toBe(authoritative.size)
+    expect(registry.counts.authoritative_rows_outside_crawl_plan).toBe(6)
+    expect(registry.counts.explanation).toContain('six authoritative fund-catalog rows')
   })
 
   it('keeps the KR candidate note aligned with its local-only classification', () => {
@@ -70,6 +74,16 @@ describe('World source evidence registry', () => {
     const note = registry.notes.find((entry) => entry.includes('KR OPENDART'))
     expect(note).toContain('not in the authoritative World catalog')
     expect(note).not.toMatch(/authoritative World LICENCE decision is/i)
+  })
+
+  it('keeps the Canada caveat fail-closed for person data', () => {
+    const canada = registry.sources.find((source) => source.id === 'ca-federal-corporations')
+    expect(canada?.person_scope).toBe('none')
+    expect(canada?.caveats).toContain('API exposes director names and addresses')
+    expect(canada?.caveats).toContain('registry admits no person entities')
+    expect(canada?.caveats).toContain('authoritative World catalog has no Canada row')
+    expect(canada?.caveats).toContain('person data remains fail-closed')
+    expect(canada?.caveats).not.toContain('admitted by owner decision')
   })
 
   it('rejects legacy id, overclaim, missing-source and person-scope drift', () => {

@@ -8,7 +8,10 @@
     "verified": 18,
     "registration_ready": 9,
     "candidate": 9,
-    "crawl_plan_total": 17
+    "crawl_plan_total": 17,
+    "authoritative_world_catalog_rows": 15,
+    "authoritative_rows_outside_crawl_plan": 6,
+    "explanation": "verified counts all evidence rows. It can exceed crawl_plan_total because six authoritative fund-catalog rows were not in the original crawl plan."
   },
   "owner_decisions": [
     {
@@ -348,7 +351,7 @@
       "attribution_required": false,
       "verification": "web_search: official open.canada.ca CKAN record (license_id ca-ogl-lgo) + Corporations Canada data-services and JSON API docs Retry #17 blocked by WAF.",
       "confidence": "high",
-      "caveats": "CKAN record has isopen=false despite ca-ogl-lgo licence — resolve before registering. Excludes provincially incorporated entities and financial legislation corporations. API returns directors' names and addresses: public-officer personal data admitted by owner decision but still requires G16 correction/removal path and per-jurisdiction privacy check. | wakeup #17: retried open.canada.ca/en/open-government-licence-canada and CKAN package_search via curl — both returned HTTP 200 with a 244-byte 'Request Rejected' WAF page (support ID). No new evidence; CANDIDATE maintained.",
+      "caveats": "CKAN record has isopen=false despite ca-ogl-lgo licence — resolve before registering. Excludes provincially incorporated entities and financial legislation corporations. The API exposes director names and addresses, but this registry admits no person entities: the authoritative World catalog has no Canada row and person data remains fail-closed. | wakeup #17: retried open.canada.ca/en/open-government-licence-canada and CKAN package_search via curl — both returned HTTP 200 with a 244-byte 'Request Rejected' WAF page (support ID). No new evidence; CANDIDATE maintained.",
       "citation_for_world_statements": "Corporations Canada Federal Corporations dataset (OGL-Canada) — <corporation id> — retrieved <date> — SHA-256 <hash>",
       "registration_ready": false,
       "licence_gate_decision": "not-in-world-catalog",
