@@ -42,6 +42,7 @@ import { chunkDevice, chunkPerson, coverageColor, DeviceDetail, devicesByPerson,
 import { RankedResources, RankedRoles } from './LensPanel'
 import './make-grid.css'
 import './lens.css'
+import { ScaleTileSurface } from './ScaleTileSurface'
 import './scale.css'
 
 type ScaleLens = 'org' | 'network' | 'access' | 'impersonation' | 'shadow' | 'software' | 'logs'
@@ -850,6 +851,7 @@ export default function ScaleGrid({ seed, sampleId, onPickSample, onImportFiles 
               </div>
             ))}
             {floor.links.length > 0 && <ReachLinks links={floor.links} width={floor.width} height={floor.height} />}
+            <ScaleTileSurface tiles={floor.tiles} width={floor.width} height={floor.height} query={q}>
             {floor.tiles.map((t) => (
               <ScaleTile
                 key={t.id}
@@ -863,6 +865,7 @@ export default function ScaleGrid({ seed, sampleId, onPickSample, onImportFiles 
                 onPick={selectAndReveal}
               />
             ))}
+            </ScaleTileSurface>
           </div>
         </div>
 

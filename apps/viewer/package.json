@@ -4,8 +4,14 @@
   "description": "Display-only Mithril Twin viewer, distributable as same-origin static assets",
   "type": "module",
   "license": "Apache-2.0",
-  "files": ["dist", "README.md", "LICENSE"],
-  "exports": { "./*": "./dist/*" },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "exports": {
+    "./*": "./dist/*"
+  },
   "scripts": {
     "sync-samples": "node scripts/sync-samples.mjs",
     "predev": "npm run sync-samples",
@@ -19,6 +25,9 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@deck.gl/core": "9.4.2",
+    "@deck.gl/layers": "9.4.2",
+    "@deck.gl/react": "9.4.2",
     "@mithril-twin/mith": "*",
     "cytoscape": "^3.34.3",
     "react": "^19.3.0",

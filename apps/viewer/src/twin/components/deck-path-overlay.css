@@ -1,0 +1,9 @@
+.deck-path-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+svg[data-deck-strokes] [data-deck-path] {
+  stroke-opacity: 0 !important;
+}

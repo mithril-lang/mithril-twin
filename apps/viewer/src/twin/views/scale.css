@@ -1,4 +1,4 @@
-/* Enterprise-scale (LOD) grid. Tiles are flat DOM rects on the shared iso floor; dense levels use canvas. */
+/* Enterprise-scale (LOD) grid. Tile faces use deck.gl on the shared isometric floor with DOM controls. */
 
 .make-app.is-scale .make-stack { position: relative; }
 .scale-frame { border-radius: 14px; }
@@ -170,3 +170,13 @@
 }
 .scale-hops .dim-org { background: #ede7fb; color: #5b3fb3; }
 .scale-hops .dim-net { background: #dff3ea; color: #1f7a52; }
+
+.scale-deck-tile-faces {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateZ(9px);
+}
+.scale-deck-tile-faces[data-renderer-ready="true"] ~ .scale-tile {
+  background: transparent !important;
+}
