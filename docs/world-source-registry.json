@@ -49,7 +49,7 @@
     "Crawl-plan sheet is HTTP 401; the remaining 4 source names are unidentified and are not in this catalogue.",
     "GLEIF evidence is search-indexed official text; gleif.org refused direct fetch via robots.txt (403).",
     "Canada CKAN isopen=false contradicts the OGL-Canada statement; open.canada.ca currently returns a WAF reject page.",
-    "KR OPENDART Art.16 reserves FSS copyright with no explicit CC/OGL-style licence; the authoritative World LICENCE decision is internal-only.",
+    "KR OPENDART Art.16 reserves FSS copyright with no explicit CC/OGL-style licence; not in the authoritative World catalog, so it is retained as a Twin-only candidate.",
     "UK Companies House register data is NOT OGL — statutory disclosure with no imposed use restrictions; retained as candidate pending owner legal judgement (wakeup #22)."
   ],
   "sources": [

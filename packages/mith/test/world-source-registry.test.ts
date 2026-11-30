@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest'
 const root = join(import.meta.dirname, '..', '..', '..')
 const registry = JSON.parse(readFileSync(join(root, 'docs/world-source-registry.json'), 'utf8')) as {
   counts: Record<string, number>
+  notes: string[]
   sources: Array<{
     id: string
     registration_ready: boolean
@@ -61,6 +62,14 @@ describe('World source evidence registry', () => {
     expect(registry.counts.verified).toBe(registry.sources.length)
     expect(registry.counts.registration_ready).toBe(registrationReady)
     expect(registry.counts.candidate).toBe(registry.sources.length - registrationReady)
+  })
+
+  it('keeps the KR candidate note aligned with its local-only classification', () => {
+    const kr = catalog.localOnlySources.find((source) => source.id === 'kr-dart')
+    expect(kr?.reason).toContain('no authoritative World LICENCE row')
+    const note = registry.notes.find((entry) => entry.includes('KR OPENDART'))
+    expect(note).toContain('not in the authoritative World catalog')
+    expect(note).not.toMatch(/authoritative World LICENCE decision is/i)
   })
 
   it('rejects legacy id, overclaim, missing-source and person-scope drift', () => {
