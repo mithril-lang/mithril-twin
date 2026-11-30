@@ -1,13 +1,13 @@
 {
   "artifact": "mithril-twin-world-source-registry",
   "schema_version": 1,
-  "generated_jst": "2026-11-30T13:45:00+09:00",
-  "status": "14 evidence rows; 8 registration-ready from the authoritative World LICENCE catalog; 6 candidate or not in catalog",
+  "generated_jst": "2026-11-30T14:10:00+09:00",
+  "status": "18 evidence rows; 9 registration-ready from the 15-row authoritative World LICENCE catalog; 9 candidate or not in catalog",
   "disclaimer": "Evidence catalogue only. Adding a row here does NOT register a source with the World LICENCE gate and does NOT authorise person data. Owner approval and G16 (privacy check + removal/correction path) are still required.",
   "counts": {
-    "verified": 14,
-    "registration_ready": 8,
-    "candidate": 6,
+    "verified": 18,
+    "registration_ready": 9,
+    "candidate": 9,
     "crawl_plan_total": 17
   },
   "owner_decisions": [
@@ -353,25 +353,98 @@
       "registration_ready": false,
       "licence_gate_decision": "not-in-world-catalog",
       "person_scope": "none"
+    },
+    {
+      "id": "ae-ded-commerce-registry",
+      "name": "UAE Dubai Economy commerce registry via Bayanat (Dubai Pulse)",
+      "jurisdiction_scope": "AE",
+      "official_urls": [
+        "https://bayanat.ae/en/Copyright",
+        "https://bayanat.ae/en/Datasets"
+      ],
+      "access": "free authenticated download API; Commerce Registry, License Master and License Partners CSV resources",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), attribution and change indication required",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "attribution_required": true,
+      "attribution_text": "Source: Bayanat (UAE Open Data Portal), Dubai Economy / Dubai Pulse, CC BY 4.0",
+      "verification": "authoritative review docs/legal/twin-world-source-ae-ded-commerce-registry-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high; portal licence reviewed 2026-11-27, Dubai Pulse terms remain residual risk",
+      "caveats": "Dubai mainland only and a 2019-09-10 snapshot. License Partners carries partner_profile_id but no name field. personScope=none means the World gate does not admit person entities from this source.",
+      "citation_for_world_statements": "Source: Bayanat (UAE Open Data Portal), Dubai Economy / Dubai Pulse, CC BY 4.0 — <dataset URL> — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "redistribution-allowed",
+      "registration_ready": true,
+      "person_scope": "none"
+    },
+    {
+      "id": "cn-npc",
+      "name": "全国人民代表大会 (National People’s Congress of China)",
+      "jurisdiction_scope": "CN",
+      "official_urls": [
+        "https://www.npc.gov.cn/"
+      ],
+      "access": "public committee navigation pages; canonical URL is HTTP in the reviewed source",
+      "licence": "No copyright, terms-of-use, reproduction or licence statement found; redistribution permission UNKNOWN",
+      "licence_url": null,
+      "attribution_required": null,
+      "verification": "authoritative review docs/legal/twin-world-source-cn-npc-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high for the reviewed navigation page; HTTPS endpoint unusable from the review host",
+      "caveats": "Internal-only. Scope is the 16 committee names and parent body from the navigation page. No terms page was found, so redistribution is not cleared. personScope=none excludes person entities.",
+      "citation_for_world_statements": "全国人民代表大会 committee navigation (<URL>) — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "internal-only",
+      "registration_ready": false,
+      "person_scope": "none"
+    },
+    {
+      "id": "cn-supreme-people-court",
+      "name": "中华人民共和国最高人民法院 (Supreme People’s Court of China)",
+      "jurisdiction_scope": "CN",
+      "official_urls": [
+        "https://www.court.gov.cn/jigou/fayuanjigou.html"
+      ],
+      "access": "public court-organisation page",
+      "licence": "Footer states copyright and site registration only; no redistribution or licence statement found, so permission is UNKNOWN",
+      "licence_url": null,
+      "attribution_required": null,
+      "verification": "authoritative review docs/legal/twin-world-source-cn-supreme-people-court-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high for the reviewed page",
+      "caveats": "Internal-only. Scope is 40 organisation names and four section headings. The About page was unreachable, so a site-wide terms statement cannot be excluded. personScope=none excludes person entities.",
+      "citation_for_world_statements": "最高人民法院 法院机构 (<URL>) — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "internal-only",
+      "registration_ready": false,
+      "person_scope": "none"
+    },
+    {
+      "id": "cn-shanghai-public-security",
+      "name": "上海市公安局 (Shanghai Public Security Bureau)",
+      "jurisdiction_scope": "CN",
+      "official_urls": [
+        "https://gaj.sh.gov.cn/shga/wzXxfbZfgkml/toGzjg"
+      ],
+      "access": "public government information disclosure page and detail route",
+      "licence": "Footer contains site-registration marks only; no terms-of-use or redistribution statement found, so permission is UNKNOWN",
+      "licence_url": null,
+      "attribution_required": null,
+      "verification": "authoritative review docs/legal/twin-world-source-cn-shanghai-public-security-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high for the list page; 25 of 26 detail pages were not reviewed",
+      "caveats": "Internal-only. Scope is the 26 work-organisation names and detail route only. No duties, personnel, addresses or contacts are registered. personScope=none excludes person entities.",
+      "citation_for_world_statements": "上海市公安局 工作機構 (<URL>) — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "internal-only",
+      "registration_ready": false,
+      "person_scope": "none"
     }
   ],
   "next": [
     "Re-sync only after reviewing the current config/data-source-terms.json world catalog and any intervening personScope changes",
-    "Keep future UAE and China source rows out of this evidence registry until separately authorized and reviewed",
+    "Keep open fund pull requests and sources absent from main out of this evidence registry",
     "Feed only redistribution-allowed, personScope=none legal-entity rows into RegisterSource once MITHRIL-2611 write path is published"
   ],
   "provenance": {
     "authoritative_repository": "mithril-lang/mithril-fund",
     "authoritative_path": "config/data-source-terms.json",
     "authoritative_main_commit": "f7d3c053c6b3843edd666ddb902c18086451f22c",
-    "authoritative_scope_commit": "45f0a80d65a8c2a1e8bdc6c27c73c4715935b6b8",
-    "synced_at_jst": "2026-11-30T13:45:00+09:00",
-    "future_work_excluded": [
-      "ae-ded-commerce-registry",
-      "cn-npc",
-      "cn-supreme-people-court",
-      "cn-shanghai-public-security"
-    ],
-    "future_work_note": "Those rows are merged on later fund main but are outside this task boundary; adding them requires a separate evidence review and licence-gate sync."
+    "synced_at_jst": "2026-11-30T14:10:00+09:00",
+    "authoritative_world_source_count": 15,
+    "exclusion_premise_correction": "The dispatch said ae-ded-commerce-registry and cn-* were unmerged future work. Re-fetching current fund main showed they were merged by PRs #3687 and #3698, so the full current-main World catalog is included.",
+    "open_pull_requests_included": false
   }
 }

@@ -13,7 +13,7 @@ const registry = JSON.parse(readFileSync(join(root, 'docs/world-source-registry.
   }>
 }
 const catalog = JSON.parse(readFileSync(
-  join(root, 'packages/mith/test/fixtures/world-licence-catalog-45f0a80.json'),
+  join(root, 'packages/mith/test/fixtures/world-licence-catalog-f7d3c053.json'),
   'utf8',
 )) as {
   reviewedSources: Array<{
@@ -52,6 +52,7 @@ const expectRegistrySynced = (registryRows: typeof registry.sources) => {
 
 describe('World source evidence registry', () => {
   it('matches authoritative ids, licence decisions and person scope', () => {
+    expect(authoritative.size).toBe(15)
     expectRegistrySynced(registry.sources)
   })
 

@@ -1,0 +1,159 @@
+{
+  "provenance": {
+    "repository": "mithril-lang/mithril-fund",
+    "path": "config/data-source-terms.json",
+    "commit": "f7d3c053c6b3843edd666ddb902c18086451f22c",
+    "captured_from": "current main after fetching immediately before this change"
+  },
+  "reviewedSources": [
+    {
+      "id": "gleif",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.gleif.org/en/meta/lei-data-terms-of-use"
+    },
+    {
+      "id": "nta-houjin-bangou",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.houjin-bangou.nta.go.jp/riyokiyaku/"
+    },
+    {
+      "id": "sec-edgar",
+      "catalog": "world",
+      "decision": "internal-only",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.sec.gov/about/developer-resources"
+    },
+    {
+      "id": "wikidata",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.wikidata.org/wiki/Wikidata:Licensing"
+    },
+    {
+      "id": "govuk",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
+    },
+    {
+      "id": "eu-whoiswho",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://op.europa.eu/en/web/about-us/legal-notices/publications-office-of-the-european-union-copyright"
+    },
+    {
+      "id": "us-federal-agencies",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://resources.data.gov/open-licenses/"
+    },
+    {
+      "id": "de-handelsregister",
+      "catalog": "world",
+      "decision": "internal-only",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.handelsregister.de/rp_web/information/welcome.xhtml"
+    },
+    {
+      "id": "nl-kvk",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.kvk.nl/kvk-data/waar-mag-je-gegevens-uit-het-handelsregister-wel-niet-voor-gebruiken/"
+    },
+    {
+      "id": "ch-zefix",
+      "catalog": "world",
+      "decision": "internal-only",
+      "personScope": "none",
+      "reviewedAt": "2026-11-24",
+      "review": "docs/legal/twin-world-sources-2026-11-24.md",
+      "source": "https://www.bj.admin.ch/de/handelsregister-zefix-und-regix"
+    },
+    {
+      "id": "fr-sirene",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-26",
+      "review": "docs/legal/twin-world-source-fr-sirene-2026-11-26.md",
+      "source": "https://www.insee.fr/fr/information/3591226"
+    },
+    {
+      "id": "ae-ded-commerce-registry",
+      "catalog": "world",
+      "decision": "redistribution-allowed",
+      "personScope": "none",
+      "reviewedAt": "2026-11-27",
+      "review": "docs/legal/twin-world-source-ae-ded-commerce-registry-2026-11-27.md",
+      "source": "https://bayanat.ae/en/Copyright"
+    },
+    {
+      "id": "cn-npc",
+      "catalog": "world",
+      "decision": "internal-only",
+      "personScope": "none",
+      "reviewedAt": "2026-11-27",
+      "review": "docs/legal/twin-world-source-cn-npc-2026-11-27.md",
+      "source": "https://www.npc.gov.cn/"
+    },
+    {
+      "id": "cn-supreme-people-court",
+      "catalog": "world",
+      "decision": "internal-only",
+      "personScope": "none",
+      "reviewedAt": "2026-11-27",
+      "review": "docs/legal/twin-world-source-cn-supreme-people-court-2026-11-27.md",
+      "source": "https://www.court.gov.cn/jigou/fayuanjigou.html"
+    },
+    {
+      "id": "cn-shanghai-public-security",
+      "catalog": "world",
+      "decision": "internal-only",
+      "personScope": "none",
+      "reviewedAt": "2026-11-27",
+      "review": "docs/legal/twin-world-source-cn-shanghai-public-security-2026-11-27.md",
+      "source": "https://gaj.sh.gov.cn/shga/wzXxfbZfgkml/toGzjg"
+    }
+  ],
+  "localOnlySources": [
+    {
+      "id": "uk-companies-house",
+      "reason": "Candidate retained in Twin evidence catalog; no authoritative World LICENCE row"
+    },
+    {
+      "id": "kr-dart",
+      "reason": "Candidate retained in Twin evidence catalog; no authoritative World LICENCE row"
+    },
+    {
+      "id": "ca-federal-corporations",
+      "reason": "Candidate retained in Twin evidence catalog; no authoritative World LICENCE row"
+    }
+  ]
+}
