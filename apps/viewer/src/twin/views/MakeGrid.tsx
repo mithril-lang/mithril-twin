@@ -1,3 +1,4 @@
+import { DeckPathOverlay } from '../components/deck-path-overlay'
 import { useEffect, useLayoutEffect, useMemo, useRef, useState, type PointerEvent as REPointerEvent, type WheelEvent as REWheelEvent } from 'react'
 import type { TwinLayer } from '../data/types'
 import { boardForEntity, coplanarFloor, crossArcPath, fitBoardsInSafeArea, linksFor, sharedEntityIds, visiblePlanes } from '../mith/geometry'
@@ -131,6 +132,7 @@ export default function MakeGrid({
   const locale = useViewerLocale()
   const t = (english: string, values?: Record<string, string | number>) => twinCopy(locale, english, values)
   const stageRef = useRef<HTMLDivElement>(null)
+  const arcSource = useRef<SVGSVGElement>(null)
   const [tab, setTab] = useState<RailTab>('objects')
   const [mobileDetailOpen, setMobileDetailOpen] = useState(false)
   const [query, setQuery] = useState('')
@@ -628,17 +630,19 @@ export default function MakeGrid({
           </div>
         </div>
 
-        <svg className="make-arcs" aria-hidden="true">
+        <svg ref={arcSource} className="make-arcs" aria-hidden="true">
           {arcs.map((arc) => (
             <g key={arc.id}>
               <path
                 d={arc.d}
+                data-deck-path=""
                 className={arc.kind === 'lens' ? `lens-arc ${arc.cls ?? ''}` : arc.kind === 'hypothesis' ? 'arc-hypothesis' : 'arc-cross'}
                 data-lens-link={arc.kind === 'lens' ? arc.cls : undefined}
               />
             </g>
           ))}
         </svg>
+        <DeckPathOverlay source={arcSource} revision={arcs} className="make-arcs" />
         {lensOn && (
           // Link labels sit above the frame tags so a red "no verification" hop is always readable.
           <svg className="make-arcs lens-arc-labels" aria-hidden="true">
