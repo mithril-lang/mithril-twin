@@ -1,14 +1,17 @@
 {
   "artifact": "mithril-twin-world-source-registry",
   "schema_version": 1,
-  "generated_jst": "2026-11-19T09:55:41.428624+09:00",
-  "status": "13 of 17 crawl-plan sources verified; 10 registration-ready, 3 candidate",
+  "generated_jst": "2026-11-30T14:10:00+09:00",
+  "status": "18 evidence rows; 9 registration-ready from the 15-row authoritative World LICENCE catalog; 9 candidate or not in catalog",
   "disclaimer": "Evidence catalogue only. Adding a row here does NOT register a source with the World LICENCE gate and does NOT authorise person data. Owner approval and G16 (privacy check + removal/correction path) are still required.",
   "counts": {
-    "verified": 13,
-    "registration_ready": 10,
-    "candidate": 3,
-    "crawl_plan_total": 17
+    "verified": 18,
+    "registration_ready": 9,
+    "candidate": 9,
+    "crawl_plan_total": 17,
+    "authoritative_world_catalog_rows": 15,
+    "authoritative_rows_outside_crawl_plan": 6,
+    "explanation": "verified counts all evidence rows. It can exceed crawl_plan_total because six authoritative fund-catalog rows were not in the original crawl plan."
   },
   "owner_decisions": [
     {
@@ -16,7 +19,7 @@
       "decision": "名前付き職員の個人データも、公開情報ならオントロジーに追加してよい",
       "scope": "public personal data of named officials / public-role persons",
       "already_in_schema": "world-v1.mith main lines 56-58: 'A natural person, admitted only in a public or accountable role (owner decision 2026-11-18). The node carries the published name only; every role is a separate Role fact with its own source.'",
-      "schema_boundary": "PersonShape sh:closed true with allow-list: name, source, address, email, phone, website. ID numbers and birth dates still excluded. All fields pinned by the node's SourceRef.",
+      "schema_boundary": "PersonShape is closed and its allow-list is name, source, address, email, phone and website. Those fields may only be used when the authoritative source entry explicitly has person_scope=public-role. The current World LICENCE catalog records person_scope=none for every source in this registry, so this registry admits no person, role, contact or address facts from these sources.",
       "still_required": [
         "G16 removal/correction path",
         "per-jurisdiction privacy checks",
@@ -49,12 +52,12 @@
     "Crawl-plan sheet is HTTP 401; the remaining 4 source names are unidentified and are not in this catalogue.",
     "GLEIF evidence is search-indexed official text; gleif.org refused direct fetch via robots.txt (403).",
     "Canada CKAN isopen=false contradicts the OGL-Canada statement; open.canada.ca currently returns a WAF reject page.",
-    "KR OPENDART Art.16 reserves FSS copyright with no explicit CC/OGL-style licence; keep as candidate.",
+    "KR OPENDART Art.16 reserves FSS copyright with no explicit CC/OGL-style licence; not in the authoritative World catalog, so it is retained as a Twin-only candidate.",
     "UK Companies House register data is NOT OGL — statutory disclosure with no imposed use restrictions; retained as candidate pending owner legal judgement (wakeup #22)."
   ],
   "sources": [
     {
-      "id": "gleif-lei",
+      "id": "gleif",
       "name": "GLEIF Global LEI Repository / LEI Reference Data",
       "jurisdiction_scope": "global",
       "official_urls": [
@@ -69,7 +72,9 @@
       "confidence": "high",
       "caveats": "Trademark/logo use needs permission; do not claim IP rights in LEIs/LE-RD. Direct web_extract of gleif.org was refused by robots.txt (403) — evidence is search-indexed official text, not a fetched full page.",
       "citation_for_world_statements": "GLEIF LEI Reference Data (CC0 1.0) — <snapshot URL> — retrieved <date> — SHA-256 <hash>",
-      "registration_ready": true
+      "registration_ready": true,
+      "licence_gate_decision": "redistribution-allowed",
+      "person_scope": "none"
     },
     {
       "id": "nta-houjin-bangou",
@@ -92,7 +97,9 @@
       "confidence": "high",
       "caveats": "Pages are JS-driven; extraction partial. Web-API has its own terms (https://www.houjin-bangou.nta.go.jp/webapi/riyokiyaku.html) — verify before using the API instead of bulk download.",
       "citation_for_world_statements": "国税庁法人番号公表サイト（国税庁）（<URL>）を加工して作成 — retrieved <date> — SHA-256 <hash> — 公共データ利用規約 v1.0",
-      "registration_ready": true
+      "registration_ready": true,
+      "licence_gate_decision": "redistribution-allowed",
+      "person_scope": "none"
     },
     {
       "id": "sec-edgar",
@@ -111,7 +118,9 @@
       "confidence": "medium",
       "caveats": "Rate limit 10 requests/second; must declare User-Agent with admin contact; no botnets or crawling outside Fair Access policy; CORS unsupported on data.sec.gov; company_tickers mappings not guaranteed accurate. Direct extraction refused by robots.txt (403).",
       "citation_for_world_statements": "SEC EDGAR <dataset name> (<URL>) — retrieved <date> — SHA-256 <hash> — SEC Fair Access policy",
-      "registration_ready": true
+      "registration_ready": false,
+      "licence_gate_decision": "internal-only",
+      "person_scope": "none"
     },
     {
       "id": "wikidata",
@@ -130,10 +139,12 @@
       "confidence": "high",
       "caveats": "Only structured-data namespaces are CC0; do not ingest discussion/project-page text under the same term. Reused datasets inside Wikidata may carry third-party claims — Wikidata itself avoids non-CC0 data but does not adjudicate claims.",
       "citation_for_world_statements": "Wikidata <entity/query> (<URL>) — retrieved <date> — CC0 1.0 — SHA-256 <hash>",
-      "registration_ready": true
+      "registration_ready": true,
+      "licence_gate_decision": "redistribution-allowed",
+      "person_scope": "none"
     },
     {
-      "id": "govuk-organisations",
+      "id": "govuk",
       "name": "GOV.UK organisations directory (UK)",
       "jurisdiction_scope": "GB",
       "official_urls": [
@@ -152,7 +163,9 @@
       "confidence": "high",
       "caveats": "RESOLVED (wakeup #16): site-wide OGL confirmed on gov.uk/help/reuse-govuk-content and /help/terms-conditions; the organisations page itself carries no local licence notice, so an OGL exemption cannot be excluded per-item — carry attribution in SourceRef. OGL excludes personal data; use only organisation-level facts. Endpoint: gov.uk/api/organisations (paged JSON). Full page cache: ~/.mithril/cache/web/www.gov.uk-5ef21d580d.md",
       "citation_for_world_statements": "GOV.UK organisations (<URL>) — retrieved <date> — OGL v3.0 — SHA-256 <hash>",
-      "registration_ready": true
+      "registration_ready": true,
+      "licence_gate_decision": "redistribution-allowed",
+      "person_scope": "none"
     },
     {
       "id": "eu-whoiswho",
@@ -169,10 +182,11 @@
       "attribution_required": true,
       "verification": "web_search snippets from three official Publications Office pages (copyright notice, Whoiswho privacy notice, PDF editions dated 09-11/16-11-2026) on 2026-11-18",
       "confidence": "medium-high",
-      "caveats": "OWNER DECISION 2026-11-18: public personal data of named officials MAY be added to the ontology. EU WhoisWho is admissible under this rule. Representation per world-v1.mith main: Person node carries published name + SourceRef only (PersonShape is closed); each office/role is a separate Role fact with its own source and licence. Addresses, contact details, ID numbers and birth dates remain excluded by the closed shape. Direct marketing use is forbidden by the source terms. Individual photos need separate permission. Removal/correction path and per-jurisdiction privacy checks (G16) are still required.",
+      "caveats": "Direct marketing use is forbidden by the source terms. Individual photos need separate permission. The authoritative World LICENCE gate records personScope=none, so the public-role owner policy alone does not admit person entities from this source; only legal-entity facts may be registered.",
       "citation_for_world_statements": "EU WhoisWho (<URL>) — retrieved <date> — CC BY 4.0 / reproduction authorised — SHA-256 <hash> — person-scope gated",
-      "person_scope": "ADMITTED (owner decision 2026-11-18) — published name + sourced role facts",
-      "registration_ready": true
+      "person_scope": "none",
+      "registration_ready": true,
+      "licence_gate_decision": "redistribution-allowed"
     },
     {
       "id": "us-federal-agencies",
@@ -193,7 +207,9 @@
       "confidence": "high",
       "caveats": "CONFLICT RESOLVED (wakeup #15): the user guide's 'no authentication' and resources.data.gov's 'free key required' describe different things — data licensing vs the metadata API gateway. Register requires a free key; do not share keys. This does not change the public-information / redistribution status. Full text: ~/.mithril/cache/web/resources.data.gov-f9e10af2f3.md",
       "citation_for_world_statements": "Data.gov catalog record <id> (<URL>) — retrieved <date> — licence per record — SHA-256 <hash>",
-      "registration_ready": true
+      "registration_ready": true,
+      "licence_gate_decision": "redistribution-allowed",
+      "person_scope": "none"
     },
     {
       "id": "uk-companies-house",
@@ -213,10 +229,12 @@
       "confidence": "high",
       "caveats": "OGL v3.0 applies only to Companies House's own guidance/statistics/website copy, NOT to register data: the register is supplied under statutory provisions with no licence terms, which is permissive but not a licence grant. CANDIDATE retained as a deliberate policy: the gate requires an explicit licence classification and the user bears third-party copyright / UK GDPR obligations (officer names and addresses are person data → G16 + jurisdiction privacy check). API key required; 600 req/5 min. Ownership decision needed before registration.",
       "citation_for_world_statements": "UK Companies House public register — <company number> — retrieved <date> — SHA-256 <hash>",
-      "registration_ready": false
+      "registration_ready": false,
+      "licence_gate_decision": "not-in-world-catalog",
+      "person_scope": "none"
     },
     {
-      "id": "de-offeneregister-handelsregister",
+      "id": "de-handelsregister",
       "name": "OffeneRegister.de — German Commercial Register as open data (OpenCorporates mirror)",
       "jurisdiction_scope": "DE",
       "official_urls": [
@@ -231,10 +249,12 @@
       "confidence": "high",
       "caveats": "Do NOT crawl handelsregister.de itself: its terms forbid systematic retrieval for establishing/updating independent full or partial registers. Use only the CC BY 4.0 mirror with attribution. Older filed documents may contain private addresses/ID copies — G16 + per-jurisdiction privacy check required before storing person fields.",
       "citation_for_world_statements": "OffeneRegister.de Handelsregister open data (CC BY 4.0, attribution: OpenCorporates) — <dataset URL> — retrieved <date> — SHA-256 <hash>",
-      "registration_ready": true
+      "registration_ready": false,
+      "licence_gate_decision": "internal-only",
+      "person_scope": "none"
     },
     {
-      "id": "kr-dart-opendart",
+      "id": "kr-dart",
       "name": "Korea FSS DART / OPENDART electronic disclosure system",
       "jurisdiction_scope": "KR",
       "official_urls": [
@@ -250,10 +270,12 @@
       "confidence": "high (terms read directly); licence still UNCONFIRMED as an open licence",
       "caveats": "Terms effective 2020-01-21; FSS disclaims accuracy/completeness and all liability. Do NOT register as an open-licensed source until Korean Public Data Act / Copyright Act position is settled. Authentication key is per-member and must not be shared. PIPA applies to officer personal data — G16 + per-jurisdiction privacy check required.",
       "citation_for_world_statements": "Korea FSS DART/OPENDART — <filing id> — retrieved <date> — SHA-256 <hash>",
-      "registration_ready": false
+      "registration_ready": false,
+      "licence_gate_decision": "not-in-world-catalog",
+      "person_scope": "none"
     },
     {
-      "id": "nl-kvk-hvds-open-dataset",
+      "id": "nl-kvk",
       "name": "Netherlands KVK Business Register Open Dataset Basic Company Information (HVDS)",
       "jurisdiction_scope": "NL",
       "official_urls": [
@@ -268,10 +290,12 @@
       "confidence": "high",
       "caveats": "Dataset is anonymous by design and contains NO personal data; only first 2 digits of business-address postcode. Explicitly prohibited: enriching the HVDS so data becomes traceable to an individual person. BV/NV only. Do not use this source for person fields; use it for legal-entity/ownership facts only.",
       "citation_for_world_statements": "KVK Handelsregister Open Dataset Basis Bedrijfsgegevens (CC BY 4.0) — <KVK number> — retrieved <date> — SHA-256 <hash>",
-      "registration_ready": true
+      "registration_ready": true,
+      "licence_gate_decision": "redistribution-allowed",
+      "person_scope": "none"
     },
     {
-      "id": "ch-zefix-ogd",
+      "id": "ch-zefix",
       "name": "Switzerland Zefix — Central Business Name Index (Federal Commercial Registry) + SOGC",
       "jurisdiction_scope": "CH",
       "official_urls": [
@@ -287,7 +311,30 @@
       "confidence": "high",
       "caveats": "OGD dataset is a daily core-data subset of active legal entities (company name, registered office seat, domicile address), not the full register. opendata.swiss states no personal information is published there; use Zefix/SOGC for entity facts only unless a separate lawful basis is documented. Cite author/title/link per Swiss OGD practice.",
       "citation_for_world_statements": "Zefix / opendata.swiss (OGD, source mandatory) — <UID/CH-ID> — retrieved <date> — SHA-256 <hash>",
-      "registration_ready": true
+      "registration_ready": false,
+      "licence_gate_decision": "internal-only",
+      "person_scope": "none"
+    },
+    {
+      "id": "fr-sirene",
+      "name": "France SIRENE (SIREN/SIRET establishment register)",
+      "jurisdiction_scope": "FR",
+      "official_urls": [
+        "https://www.insee.fr/fr/information/3591226",
+        "https://www.data.gouv.fr/fr/datasets/base-sirene-des-entreprises-et-de-leurs-etablissements-siren-siret/"
+      ],
+      "access": "free stock files from data.gouv.fr; API requires an Insee account and subscription",
+      "licence": "Licence Ouverte 2.0 (lov2 / etalab-2.0), attribution required",
+      "licence_url": "https://www.data.gouv.fr/fr/licences",
+      "attribution_required": true,
+      "attribution_text": "Source : Insee, SIRENE",
+      "verification": "authoritative review docs/legal/twin-world-source-fr-sirene-2026-11-26.md at mithril-fund f7d3c053",
+      "confidence": "high",
+      "caveats": "Non-person legal-entity data only. Personal data and natural-person entrepreneur fields are dropped at ingest. Legal representatives are not published by Insee in Open Data. personScope=none means the World gate does not admit person entities from this source.",
+      "citation_for_world_statements": "Source : Insee, SIRENE — <dataset URL> — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "redistribution-allowed",
+      "registration_ready": true,
+      "person_scope": "none"
     },
     {
       "id": "ca-federal-corporations",
@@ -304,20 +351,103 @@
       "attribution_required": false,
       "verification": "web_search: official open.canada.ca CKAN record (license_id ca-ogl-lgo) + Corporations Canada data-services and JSON API docs Retry #17 blocked by WAF.",
       "confidence": "high",
-      "caveats": "CKAN record has isopen=false despite ca-ogl-lgo licence — resolve before registering. Excludes provincially incorporated entities and financial legislation corporations. API returns directors' names and addresses: public-officer personal data admitted by owner decision but still requires G16 correction/removal path and per-jurisdiction privacy check. | wakeup #17: retried open.canada.ca/en/open-government-licence-canada and CKAN package_search via curl — both returned HTTP 200 with a 244-byte 'Request Rejected' WAF page (support ID). No new evidence; CANDIDATE maintained.",
+      "caveats": "CKAN record has isopen=false despite ca-ogl-lgo licence — resolve before registering. Excludes provincially incorporated entities and financial legislation corporations. The API exposes director names and addresses, but this registry admits no person entities: the authoritative World catalog has no Canada row and person data remains fail-closed. | wakeup #17: retried open.canada.ca/en/open-government-licence-canada and CKAN package_search via curl — both returned HTTP 200 with a 244-byte 'Request Rejected' WAF page (support ID). No new evidence; CANDIDATE maintained.",
       "citation_for_world_statements": "Corporations Canada Federal Corporations dataset (OGL-Canada) — <corporation id> — retrieved <date> — SHA-256 <hash>",
-      "registration_ready": false
+      "registration_ready": false,
+      "licence_gate_decision": "not-in-world-catalog",
+      "person_scope": "none"
+    },
+    {
+      "id": "ae-ded-commerce-registry",
+      "name": "UAE Dubai Economy commerce registry via Bayanat (Dubai Pulse)",
+      "jurisdiction_scope": "AE",
+      "official_urls": [
+        "https://bayanat.ae/en/Copyright",
+        "https://bayanat.ae/en/Datasets"
+      ],
+      "access": "free authenticated download API; Commerce Registry, License Master and License Partners CSV resources",
+      "licence": "Creative Commons Attribution 4.0 International (CC BY 4.0), attribution and change indication required",
+      "licence_url": "https://creativecommons.org/licenses/by/4.0",
+      "attribution_required": true,
+      "attribution_text": "Source: Bayanat (UAE Open Data Portal), Dubai Economy / Dubai Pulse, CC BY 4.0",
+      "verification": "authoritative review docs/legal/twin-world-source-ae-ded-commerce-registry-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high; portal licence reviewed 2026-11-27, Dubai Pulse terms remain residual risk",
+      "caveats": "Dubai mainland only and a 2019-09-10 snapshot. License Partners carries partner_profile_id but no name field. personScope=none means the World gate does not admit person entities from this source.",
+      "citation_for_world_statements": "Source: Bayanat (UAE Open Data Portal), Dubai Economy / Dubai Pulse, CC BY 4.0 — <dataset URL> — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "redistribution-allowed",
+      "registration_ready": true,
+      "person_scope": "none"
+    },
+    {
+      "id": "cn-npc",
+      "name": "全国人民代表大会 (National People’s Congress of China)",
+      "jurisdiction_scope": "CN",
+      "official_urls": [
+        "https://www.npc.gov.cn/"
+      ],
+      "access": "public committee navigation pages; canonical URL is HTTP in the reviewed source",
+      "licence": "No copyright, terms-of-use, reproduction or licence statement found; redistribution permission UNKNOWN",
+      "licence_url": null,
+      "attribution_required": null,
+      "verification": "authoritative review docs/legal/twin-world-source-cn-npc-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high for the reviewed navigation page; HTTPS endpoint unusable from the review host",
+      "caveats": "Internal-only. Scope is the 16 committee names and parent body from the navigation page. No terms page was found, so redistribution is not cleared. personScope=none excludes person entities.",
+      "citation_for_world_statements": "全国人民代表大会 committee navigation (<URL>) — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "internal-only",
+      "registration_ready": false,
+      "person_scope": "none"
+    },
+    {
+      "id": "cn-supreme-people-court",
+      "name": "中华人民共和国最高人民法院 (Supreme People’s Court of China)",
+      "jurisdiction_scope": "CN",
+      "official_urls": [
+        "https://www.court.gov.cn/jigou/fayuanjigou.html"
+      ],
+      "access": "public court-organisation page",
+      "licence": "Footer states copyright and site registration only; no redistribution or licence statement found, so permission is UNKNOWN",
+      "licence_url": null,
+      "attribution_required": null,
+      "verification": "authoritative review docs/legal/twin-world-source-cn-supreme-people-court-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high for the reviewed page",
+      "caveats": "Internal-only. Scope is 40 organisation names and four section headings. The About page was unreachable, so a site-wide terms statement cannot be excluded. personScope=none excludes person entities.",
+      "citation_for_world_statements": "最高人民法院 法院机构 (<URL>) — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "internal-only",
+      "registration_ready": false,
+      "person_scope": "none"
+    },
+    {
+      "id": "cn-shanghai-public-security",
+      "name": "上海市公安局 (Shanghai Public Security Bureau)",
+      "jurisdiction_scope": "CN",
+      "official_urls": [
+        "https://gaj.sh.gov.cn/shga/wzXxfbZfgkml/toGzjg"
+      ],
+      "access": "public government information disclosure page and detail route",
+      "licence": "Footer contains site-registration marks only; no terms-of-use or redistribution statement found, so permission is UNKNOWN",
+      "licence_url": null,
+      "attribution_required": null,
+      "verification": "authoritative review docs/legal/twin-world-source-cn-shanghai-public-security-2026-11-27.md at mithril-fund f7d3c053",
+      "confidence": "high for the list page; 25 of 26 detail pages were not reviewed",
+      "caveats": "Internal-only. Scope is the 26 work-organisation names and detail route only. No duties, personnel, addresses or contacts are registered. personScope=none excludes person entities.",
+      "citation_for_world_statements": "上海市公安局 工作機構 (<URL>) — retrieved <date> — SHA-256 <hash>",
+      "licence_gate_decision": "internal-only",
+      "registration_ready": false,
+      "person_scope": "none"
     }
   ],
   "next": [
-    "Resolve US federal agencies auth conflict (anonymous catalog.search vs api.gsa.gov key)",
-    "Confirm GOV.UK organisations dataset-page licence notice directly",
-    "Verify remaining 10 crawl-plan sources' licences",
-    "Feed these entries into RegisterSource once MITHRIL-2611 write path is published",
-    "EU WhoisWho can now be registered as a source; ingest name+role facts only when the write path is published",
-    "Crawl-plan Google Sheet returns HTTP 401 — remaining 8 source names unobtainable without owner share; jurisdiction-based verification started instead",
-    "Korea DART verification attempt failed (search backend 403) — retry with direct official URL",
-    "France RNE/INPI verification pending (search backend 403 on 2026-11-18)",
-    "Read OPENDART explicit reuse terms before registering kr-dart-opendart"
-  ]
+    "Re-sync only after reviewing the current config/data-source-terms.json world catalog and any intervening personScope changes",
+    "Keep open fund pull requests and sources absent from main out of this evidence registry",
+    "Feed only redistribution-allowed, personScope=none legal-entity rows into RegisterSource once MITHRIL-2611 write path is published"
+  ],
+  "provenance": {
+    "authoritative_repository": "mithril-lang/mithril-fund",
+    "authoritative_path": "config/data-source-terms.json",
+    "authoritative_main_commit": "f7d3c053c6b3843edd666ddb902c18086451f22c",
+    "synced_at_jst": "2026-11-30T14:10:00+09:00",
+    "authoritative_world_source_count": 15,
+    "exclusion_premise_correction": "The dispatch said ae-ded-commerce-registry and cn-* were unmerged future work. Re-fetching current fund main showed they were merged by PRs #3687 and #3698, so the full current-main World catalog is included.",
+    "open_pull_requests_included": false
+  }
 }
