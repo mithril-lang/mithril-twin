@@ -34,6 +34,24 @@ const authoritative = new Map(
 )
 const localOnly = new Set(catalog.localOnlySources.map((source) => source.id))
 const expectedIds = [...authoritative.keys(), ...localOnly]
+const crawlPlanIds = new Set([
+  'gleif',
+  'nta-houjin-bangou',
+  'sec-edgar',
+  'wikidata',
+  'govuk',
+  'eu-whoiswho',
+  'us-federal-agencies',
+  'uk-companies-house',
+  'de-handelsregister',
+  'kr-dart',
+  'nl-kvk',
+  'ch-zefix',
+  'ca-federal-corporations',
+])
+const authoritativeRowsOutsideCrawlPlan = [...authoritative.keys()]
+  .filter((id) => !crawlPlanIds.has(id))
+  .sort()
 
 const expectRegistrySynced = (registryRows: typeof registry.sources) => {
   expect(registryRows.map((source) => source.id).sort()).toEqual(expectedIds.sort())
@@ -64,8 +82,19 @@ describe('World source evidence registry', () => {
     expect(registry.counts.registration_ready).toBe(registrationReady)
     expect(registry.counts.candidate).toBe(registry.sources.length - registrationReady)
     expect(registry.counts.authoritative_world_catalog_rows).toBe(authoritative.size)
-    expect(registry.counts.authoritative_rows_outside_crawl_plan).toBe(6)
-    expect(registry.counts.explanation).toContain('six authoritative fund-catalog rows')
+    expect(authoritativeRowsOutsideCrawlPlan).toEqual([
+      'ae-ded-commerce-registry',
+      'cn-npc',
+      'cn-shanghai-public-security',
+      'cn-supreme-people-court',
+      'fr-sirene',
+    ])
+    expect(registry.counts.authoritative_rows_outside_crawl_plan).toBe(
+      authoritativeRowsOutsideCrawlPlan.length,
+    )
+    expect(registry.counts.explanation).toContain(
+      `${authoritativeRowsOutsideCrawlPlan.length} authoritative fund-catalog rows`,
+    )
   })
 
   it('keeps the KR candidate note aligned with its local-only classification', () => {
