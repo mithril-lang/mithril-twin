@@ -10,8 +10,8 @@
     "candidate": 9,
     "crawl_plan_total": 17,
     "authoritative_world_catalog_rows": 15,
-    "authoritative_rows_outside_crawl_plan": 6,
-    "explanation": "verified counts all evidence rows. It can exceed crawl_plan_total because six authoritative fund-catalog rows were not in the original crawl plan."
+    "authoritative_rows_outside_crawl_plan": 5,
+    "explanation": "verified counts all evidence rows. It can exceed crawl_plan_total because 5 authoritative fund-catalog rows were not in the original crawl plan."
   },
   "owner_decisions": [
     {
